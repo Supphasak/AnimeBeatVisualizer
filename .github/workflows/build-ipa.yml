@@ -37,6 +37,7 @@ jobs:
         run: |
           xcodebuild \
             -project source/AnimeBeatVisualizer/AnimeBeatVisualizer.xcodeproj \
+            -scheme AnimeBeatVisualizer \
             -target AnimeBeatVisualizer \
             -configuration Release \
             -sdk iphoneos \
