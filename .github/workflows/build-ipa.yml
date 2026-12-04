@@ -28,20 +28,26 @@ jobs:
           p = Path("source/AnimeBeatVisualizer/AnimeBeatVisualizer/AudioAnalyzer.swift")
           s = p.read_text()
           if "import Combine" not in s:
-              s = s.replace("import AVFoundation",
-                            "import AVFoundation\nimport Combine")
+              s = s.replace(
+                  "import AVFoundation",
+                  "import AVFoundation\nimport Combine"
+              )
           p.write_text(s)
           PY
+
+      - name: Check Xcode project
+        run: |
+          xcodebuild -list \
+            -project source/AnimeBeatVisualizer/AnimeBeatVisualizer.xcodeproj
 
       - name: Build app
         run: |
           xcodebuild \
             -project source/AnimeBeatVisualizer/AnimeBeatVisualizer.xcodeproj \
             -scheme AnimeBeatVisualizer \
-            -target AnimeBeatVisualizer \
             -configuration Release \
             -sdk iphoneos \
-            -derivedDataPath source/AnimeBeatVisualizer/build \
+            -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
@@ -49,7 +55,7 @@ jobs:
 
       - name: Package IPA
         run: |
-          APP_PATH="source/AnimeBeatVisualizer/build/Build/Products/Release-iphoneos/AnimeBeatVisualizer.app"
+          APP_PATH="build/Build/Products/Release-iphoneos/AnimeBeatVisualizer.app"
           test -d "$APP_PATH"
           mkdir -p Payload
           cp -R "$APP_PATH" Payload/
